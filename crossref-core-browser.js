@@ -1,6 +1,6 @@
 // docx_crossref core logic - JS port for in-browser use (no server needed)
 
-function escapeHtml(str) {
+
   const div = { textContent: str };
   return String(str)
     .replace(/&/g, "&amp;")
@@ -8,7 +8,7 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#x27;");
-}
+
 
 // Rough APA-pattern guess at what kind of source a reference is, so the
 // CE team can tell at a glance which entries are worth running through
@@ -783,7 +783,7 @@ function buildManuscriptOverview(meta) {
     </div>
     <div id="ov-overview-content" hidden>
       <p style="color:#64748b;font-size:13px;">Metadata, section tree, structural counts and style inventory read directly from the Word file's XML. Math recognition includes both native Office Math and MathType/Equation Editor objects. These are a copyediting snapshot — <strong>not</strong> a content check.</p>
-      ${f.title || f.subtitle ? `<div class="ov-title">${f.titleRich || (f.title ? esc(f.title) : "")}${f.subtitle ? `<div class="ov-subtitle">${f.subtitleRich || esc(f.subtitle)}</div>` : ""}</div>` : ""
+      ${f.title || f.subtitle ? `<div class="ov-title">${f.titleRich || (f.title ? esc(f.title) : "")}${f.subtitle ? `<div class="ov-subtitle">${f.subtitleRich || esc(f.subtitle)}</div>` : ""}</div>` : ""}
       <div class="ov-grid">
         ${authorsHtml}
         ${secDetail ? `<div class="ov-block" data-ov-target="sections"><div class="ov-label">Sections (${b.headings.length}) <span class="ov-dim">· click for details</span></div>${sectionHtml}</div>` : ""}
